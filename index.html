@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <title>Detetive das Palavras + Planos – Portuguese Learner</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --accent: #14A6A6;
+      --accent-soft: #e6f7f7;
+      --accent-2: #ffb74d;
+      --text-main: #222;
+      --text-muted: #666;
+      --shadow-soft: 0 8px 20px rgba(0,0,0,0.06);
+      --radius-lg: 18px;
+      --danger:#e53935;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #e3f2fd 0, #f4f7fb 45%, #f4f7fb 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px 16px 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page {
+      max-width: 1100px;
+      width: 100%;
+    }
+
+    header.page-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    header.page-header h1 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      margin-bottom: 6px;
+    }
+
+    header.page-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* GENERAL CARD STYLES */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(200,220,255,0.7), transparent);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title span.emoji {
+      font-size: 1.2rem;
+    }
+
+    .card-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #e6f0ff;
+      color: #0b4da3;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 6px 0 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      position: relative;
+      z-index: 1;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #f5f5ff;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #ffe8c6;
+      overflow: hidden;
+      margin-top: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffb74d, #ff8a65);
+      transition: width 0.25s ease;
+    }
+
+    .btn {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      transition: transform 0.08s ease, box-shadow 0.08s ease,
+      background 0.12s;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: #2c8ef4;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(44,142,244,0.36);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 7px 14px rgba(44,142,244,0.46);
+    }
+
+    .btn-ghost {
+      background: rgba(44,142,244,0.06);
+      color: #0b4da3;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(44,142,244,0.12);
+      transform: translateY(-1px);
+    }
+
+    .controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .feedback {
+      font-size: 0.9rem;
+      min-height: 20px;
+      margin: 4px 0 4px;
+      font-weight: 500;
+    }
+
+    .feedback.ok {
+      color: #4caf50;
+    }
+
+    .feedback.bad {
+      color: #e53935;
+    }
+
+    .section-title {
+      margin-top: 6px;
+      margin-bottom: 12px;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    /* CHARACTERS MINI AVATARS */
+
+    .characters-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+      flex-wrap: wrap;
+    }
+
+    .character {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .character-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      background: #ffe0ba;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+      margin-bottom: 4px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease,
+      background 0.15s ease;
+    }
+
+    .character-label {
+      font-size: 0.75rem;
+    }
+
+    .character-ana.angry .character-avatar {
+      background: #ffc1c1;
+      box-shadow: 0 0 0 3px #ff8a80;
+      animation: abanar 0.3s ease-in-out 0s 4;
+    }
+
+    .character-ana.happy .character-avatar {
+      background: #c8e6c9;
+      box-shadow: 0 0 0 3px #a5d6a7;
+      animation: saltitar 0.4s ease-in-out 0s 3;
+    }
+
+    @keyframes abanar {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-3px); }
+      50% { transform: translateX(3px); }
+      75% { transform: translateX(-3px); }
+      100% { transform: translateX(0); }
+    }
+
+    @keyframes saltitar {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+      100% { transform: translateY(0); }
+    }
+
+    .story-box {
+      background: #fff9f3;
+      border-radius: 14px;
+      padding: 12px 12px 10px;
+      border: 1px solid #ffe0ba;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      margin-top: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .story-box p {
+      margin-bottom: 6px;
+    }
+
+    .clue {
+      font-weight: 600;
+      color: #d16a05;
+    }
+
+    .question-block {
+      margin-top: 10px;
+      background: #fffdf7;
+      border-radius: 12px;
+      padding: 10px 10px 8px;
+      border: 1px dashed #ffe0ba;
+      font-size: 0.92rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .question-text {
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .question-options {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .question-options label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .question-options input[type="radio"] {
+      accent-color: var(--accent-2);
+    }
+
+    .highlight {
+      background: #fff3cd;
+      padding: 2px 4px;
+      border-radius: 6px;
+    }
+
+    /* QUIZ (Palavra Perdida) */
+
+    .sentence-box {
+      background: #f7f9ff;
+      border-radius: 14px;
+      padding: 14px 12px;
+      margin: 10px 0 14px;
+      border: 1px solid #d8e2ff;
+      font-size: 1rem;
+      line-height: 1.5;
+      position: relative;
+      z-index: 1;
+    }
+
+    .blank {
+      display: inline-block;
+      min-width: 60px;
+      padding: 2px 4px;
+      border-bottom: 2px dashed #0b4da3;
+      text-align: center;
+      font-weight: 600;
+      color: #0b4da3;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 600px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-btn {
+      border-radius: 999px;
+      border: 1px solid #dce6f5;
+      padding: 8px 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+      transition: transform 0.08s ease, box-shadow 0.08s ease,
+      background 0.12s, border-color 0.12s;
+    }
+
+    .option-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 10px rgba(0,0,0,0.06);
+    }
+
+    .option-btn.correct {
+      background: #4caf50;
+      border-color: #4caf50;
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: #e53935;
+      border-color: #e53935;
+      color: #fff;
+    }
+
+    .results {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #c5d0f0;
+    }
+
+    .results h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .result-item {
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      background: #f8f9ff;
+      border-left: 4px solid #c5cae9;
+    }
+
+    .result-item.ok {
+      border-left-color: #4caf50;
+      background: #e8f5e9;
+    }
+
+    .result-item.bad {
+      border-left-color: #e53935;
+      background: #ffebee;
+    }
+
+    .result-sentence {
+      margin-bottom: 2px;
+    }
+
+    .result-detail {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* PLANOS & SUBSCRIÇÕES */
+
+    .plans-section-title {
+      margin-top: 24px;
+      margin-bottom: 8px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .plans-section-subtitle {
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .plans-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .plans-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .plan-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(20,40,60,.06);
+      border: 1px solid #eef1f5;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .plan-card.expired {
+      opacity: 0.7;
+      border-color: #ffcdd2;
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: 12px;
+      right: -32px;
+      background: #ff9800;
+      color: #fff;
+      padding: 6px 48px;
+      transform: rotate(35deg);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .5px;
+    }
+
+    .plan-badge.expired {
+      background: var(--danger);
+    }
+
+    .plan-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .plan-price {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin: 4px 0 10px;
+    }
+
+    .plan-price .num {
+      font-size: 1.7rem;
+      font-weight: 800;
+    }
+
+    .plan-price .per {
+      color: var(--text-muted);
+      font-size: .9rem;
+    }
+
+    .plan-features {
+      list-style: none;
+      margin: 10px 0 14px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-grow: 1;
+    }
+
+    .plan-features li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .plan-features li::before {
+      content: "✔";
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      width: 20px;
+      height: 20px;
+      line-height: 20px;
+      text-align: center;
+      font-size: .8rem;
+    }
+
+    .plan-btn {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(20,166,166,.18);
+      transition: transform .08s, background .12s, opacity .12s;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .plan-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .plan-btn.disabled {
+      background: #cfd8dc;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .plan-meta {
+      color: var(--text-muted);
+      font-size: .85rem;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    .section-separator {
+      margin: 26px 0 14px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #d0d7e6, transparent);
+    }
+
+    .mini-icon {
+      font-size: 1.2rem;
+      margin-left: 4px;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <header class="page-header">
+    <h1>Detetive das Palavras + Planos de Professor</h1>
+    <p>Joga a história, responde ao questionário e vê os planos para professores com período grátis de 30 dias.</p>
+  </header>
+
+  <!-- ================== JOGO: DETETIVE DAS PALAVRAS ================== -->
+  <section id="game-section">
+    <h2 class="section-title">🕵️ Jogo: Detetive das Palavras</h2>
+
+    <article id="detective-game" class="card">
+      <!-- Personagens -->
+      <div class="characters-row">
+        <div class="character character-ana" id="personagem-ana">
+          <div class="character-avatar">
+            <span>👩‍🍳</span>
+          </div>
+          <div class="character-label">Dona Ana</div>
+        </div>
+        <div class="character">
+          <div class="character-avatar" style="background:#bbdefb;">
+            <span>📮</span>
+          </div>
+          <div class="character-label">João, carteiro</div>
+        </div>
+        <div class="character">
+          <div class="character-avatar" style="background:#f3e5f5;">
+            <span>📚</span>
+          </div>
+          <div class="character-label">Inês, estudante</div>
+        </div>
+        <div class="character">
+          <div class="character-avatar" style="background:#ffe0e0;">
+            <span>📷</span>
+          </div>
+          <div class="character-label">Tomás, turista</div>
+        </div>
+      </div>
+
+      <div class="card-header-row">
+        <div>
+          <div class="card-title">
+            <span class="emoji">🕵️</span>
+            Detetive das Palavras
+          </div>
+          <div class="card-subtitle">
+            Lê a história, segue as pistas e escolhe a melhor resposta.
+          </div>
+        </div>
+        <span class="pill">História &amp; Compreensão</span>
+      </div>
+
+      <div class="status-bar">
+        <div class="status-group">
+          <span class="status-pill">
+            Pista <span id="wd-step">1</span>/3
+          </span>
+        </div>
+        <div class="status-group">
+          <span class="status-pill">Respostas certas: <span id="wd-score">0</span>/3</span>
+        </div>
+      </div>
+
+      <div class="progress-bar">
+        <div class="progress-fill" id="wd-progress"></div>
+      </div>
+
+      <div class="story-box" id="wd-story"></div>
+
+      <div class="question-block" id="wd-question-block">
+        <div class="question-text" id="wd-question"></div>
+        <div class="question-options" id="wd-options"></div>
+        <div class="feedback" id="wd-feedback"></div>
+
+        <div class="controls-row">
+          <button class="btn btn-ghost" id="wd-hint">Quero uma dica 💡</button>
+          <button class="btn btn-primary" id="wd-next">
+            Confirmar resposta →
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========== QUESTIONÁRIO: PALAVRA PERDIDA (desbloqueia depois do jogo) ========== -->
+    <article id="quiz-game" class="card hidden">
+      <div class="card-header-row">
+        <div>
+          <div class="card-title">
+            <span class="emoji">🎯</span>
+            Questionário: Palavra Perdida
+          </div>
+          <div class="card-subtitle">
+            Completa as frases com a palavra certa. Todas estão ligadas à história.
+          </div>
+        </div>
+        <span class="pill">Vocabulário &amp; Verbos</span>
+      </div>
+
+      <div class="status-bar">
+        <div class="status-group">
+          <span class="status-pill">
+            Pergunta: <span id="quiz-index">1</span>/<span id="quiz-total">–</span>
+          </span>
+          <span class="status-pill">
+            Pontuação: <span id="quiz-score">0</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="sentence-box">
+        <span id="quiz-before"></span>
+        <span class="blank" id="quiz-blank">______</span>
+        <span id="quiz-after"></span>
+        <span class="mini-icon" id="quiz-mini-icon">🥧</span>
+      </div>
+
+      <div class="options-grid" id="quiz-options"></div>
+      <div class="feedback" id="quiz-feedback"></div>
+
+      <div class="results hidden" id="quiz-results">
+        <h3>As tuas respostas</h3>
+        <div id="quiz-results-list"></div>
+      </div>
+
+      <div class="controls-row">
+        <button class="btn btn-ghost" id="quiz-reset">Recomeçar o questionário</button>
+        <button class="btn btn-primary" id="quiz-next">
+          Próxima pergunta →
+        </button>
+      </div>
+    </article>
+  </section>
+
+  <div class="section-separator"></div>
+
+  <!-- ================== PLANOS & SUBSCRIÇÕES ================== -->
+  <section id="plans-section">
+    <h2 class="plans-section-title">📦 Planos & Subscrições</h2>
+    <p class="plans-section-subtitle">
+      Tens 30 dias grátis para experimentar. Depois escolhe Teacher Basic (15 $/mês) ou Teacher Pro (20 €/mês).
+    </p>
+
+    <div class="plans-grid">
+      <!-- 30 DAY TRIAL -->
+      <article class="plan-card" id="trial-card" aria-label="Free 30-Day Trial">
+        <div class="plan-badge" id="trial-badge">30 Dias Grátis</div>
+        <div>
+          <div class="plan-title">Plano Gratuito (30 Dias)</div>
+          <div class="plan-price">
+            <span class="num">€ 0</span>
+            <span class="per">/ 30 dias</span>
+          </div>
+          <ul class="plan-features">
+            <li>Acesso limitado a jogos</li>
+            <li>Sem necessidade de cartão</li>
+            <li>Perfeito para experimentar antes de decidir</li>
+          </ul>
+        </div>
+        <div>
+          <a href="#" class="plan-btn" id="trial-button">Começar período grátis</a>
+          <p class="plan-meta" id="trial-countdown">
+            A calcular o tempo restante…
+          </p>
+        </div>
+      </article>
+
+      <!-- TEACHER BASIC – 15 $ / mês -->
+      <article class="plan-card" aria-label="Teacher Basic" id="plan-basic">
+        <div>
+          <div class="plan-title">Teacher Basic</div>
+          <div class="plan-price">
+            <span class="num">$ 15</span>
+            <span class="per">/ mês</span>
+          </div>
+          <ul class="plan-features">
+            <li>Acesso completo aos jogos básicos</li>
+            <li>Perguntas diárias de vocabulário</li>
+            <li>Conta de professor individual</li>
+          </ul>
+        </div>
+        <div>
+          <a href="#" class="plan-btn">Escolher Teacher Basic</a>
+          <p class="plan-meta">Ideal para professores com 1–2 turmas.</p>
+        </div>
+      </article>
+
+      <!-- TEACHER PRO – 20 € / mês -->
+      <article class="plan-card" aria-label="Teacher Pro" id="plan-pro">
+        <div class="plan-badge">Popular</div>
+        <div>
+          <div class="plan-title">Teacher Pro</div>
+          <div class="plan-price">
+            <span class="num">€ 20</span>
+            <span class="per">/ mês</span>
+          </div>
+          <ul class="plan-features">
+            <li>Todos os jogos + modos avançados</li>
+            <li>Gestão de várias turmas</li>
+            <li>Relatórios básicos de progresso</li>
+          </ul>
+        </div>
+        <div>
+          <a href="#" class="plan-btn">Escolher Teacher Pro</a>
+          <p class="plan-meta">Perfeito para escolas e vários grupos.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
+
+<script>
+  /* ================== DETETIVE DAS PALAVRAS – JOGO ================== */
+  const detectiveSteps = [
+    {
+      story: `
+        <p>É uma manhã de sábado na <span class="highlight">pastelaria do bairro</span>. A vitrine está cheia de bolos e <strong>pastéis de nata</strong> 🥧.</p>
+        <p>Quando a dona, a senhora Ana, abre a caixa especial, ela grita:</p>
+        <p><em>"Oh não! O meu pastel de nata favorito desapareceu!"</em></p>
+        <p>Na pastelaria estavam três pessoas: <strong>o carteiro João</strong>, <strong>a estudante Inês</strong> e <strong>o turista Tomás</strong>.</p>
+        <p class="clue">Pista: o ladrão saiu muito rápido da pastelaria, porque tinha uma entrega para fazer.</p>
+      `,
+      question: "Quem é o principal suspeito depois desta pista?",
+      options: [
+        "O carteiro João",
+        "A estudante Inês",
+        "O turista Tomás"
+      ],
+      correctIndex: 0,
+      hint: "Pensa: quem normalmente faz <strong>entregas</strong>?",
+    },
+    {
+      story: `
+        <p>O detetive faz perguntas às três pessoas:</p>
+        <p>João diz: <em>“Eu só bebi um café ☕. Depois tive de sair para entregar cartas.”</em></p>
+        <p>Inês diz: <em>“Eu estou a estudar. Nem gosto de doces.”</em></p>
+        <p>Tomás diz: <em>“Eu estou a tirar fotografias da cidade 📷 e nem entrei na pastelaria.”</em></p>
+        <p class="clue">Pista: há um guardanapo com creme em cima da mesa onde alguém bebeu café.</p>
+      `,
+      question: "Quem provavelmente comeu o pastel de nata?",
+      options: [
+        "O carteiro João",
+        "A estudante Inês",
+        "O turista Tomás"
+      ],
+      correctIndex: 0,
+      hint: "Vê a frase que fala de <strong>café</strong> e liga ao guardanapo com creme.",
+    },
+    {
+      story: `
+        <p>A senhora Ana não está zangada. Ela ri e diz:</p>
+        <p><em>“João, da próxima vez, pede primeiro. Eu ofereço-te um pastel de nata!”</em> 😊</p>
+        <p class="clue">Última pergunta: vamos ver se percebeste bem a história.</p>
+      `,
+      question: "Porque é que João levou o pastel de nata?",
+      options: [
+        "Porque estava atrasado para entregar cartas e levou um lanche.",
+        "Porque queria fazer uma surpresa para Inês.",
+        "Porque o turista pediu para ele levar o pastel."
+      ],
+      correctIndex: 0,
+      hint: "Lembra-te da primeira pista: ele tinha uma <strong>entrega</strong> e saiu rápido.",
+    },
+  ];
+
+  const wdStoryEl = document.getElementById("wd-story");
+  const wdQuestionEl = document.getElementById("wd-question");
+  const wdOptionsEl = document.getElementById("wd-options");
+  const wdFeedbackEl = document.getElementById("wd-feedback");
+  const wdStepEl = document.getElementById("wd-step");
+  const wdScoreEl = document.getElementById("wd-score");
+  const wdProgressFillEl = document.getElementById("wd-progress");
+  const wdNextBtn = document.getElementById("wd-next");
+  const wdHintBtn = document.getElementById("wd-hint");
+  const anaCharacterEl = document.getElementById("personagem-ana");
+
+  let wdIndex = 0;
+  let wdScore = 0;
+  let wdAnswered = false;
+  let detectiveFinished = false;
+
+  function mostrarAnaZangada() {
+    anaCharacterEl.classList.remove("happy");
+    anaCharacterEl.classList.add("angry");
+    setTimeout(() => {
+      anaCharacterEl.classList.remove("angry");
+    }, 1500);
+  }
+
+  function mostrarAnaFeliz() {
+    anaCharacterEl.classList.remove("angry");
+    anaCharacterEl.classList.add("happy");
+    setTimeout(() => {
+      anaCharacterEl.classList.remove("happy");
+    }, 1500);
+  }
+
+  function renderDetectiveStep() {
+    const step = detectiveSteps[wdIndex];
+    wdStoryEl.innerHTML = step.story.trim();
+    wdQuestionEl.innerHTML = step.question;
+    wdOptionsEl.innerHTML = "";
+    wdFeedbackEl.textContent = "";
+    wdFeedbackEl.className = "feedback";
+    wdStepEl.textContent = wdIndex + 1;
+    wdProgressFillEl.style.width =
+      (wdIndex / detectiveSteps.length) * 100 + "%";
+    wdAnswered = false;
+    wdNextBtn.textContent = "Confirmar resposta →";
+
+    step.options.forEach((opt, idx) => {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = "wd-answer";
+      input.value = idx;
+      label.appendChild(input);
+      label.insertAdjacentText("beforeend", opt);
+      wdOptionsEl.appendChild(label);
+    });
+
+    if (wdIndex === 0) {
+      mostrarAnaZangada();
+    }
+  }
+
+  function getSelectedDetectiveOption() {
+    const checked = wdOptionsEl.querySelector("input[type='radio']:checked");
+    if (!checked) return null;
+    return parseInt(checked.value, 10);
+  }
+
+  wdNextBtn.addEventListener("click", () => {
+    if (detectiveFinished) {
+      desbloquearQuestionario();
+      return;
+    }
+
+    const step = detectiveSteps[wdIndex];
+
+    if (!wdAnswered) {
+      const selected = getSelectedDetectiveOption();
+      if (selected === null) {
+        wdFeedbackEl.textContent = "Escolhe uma opção primeiro. 🙂";
+        return;
+      }
+
+      wdAnswered = true;
+      if (selected === step.correctIndex) {
+        wdFeedbackEl.textContent = "Muito bem, detetive! ✔";
+        wdFeedbackEl.classList.add("ok");
+        wdScore++;
+        wdScoreEl.textContent = wdScore;
+        if (wdIndex === detectiveSteps.length - 1) {
+          mostrarAnaFeliz();
+        }
+      } else {
+        wdFeedbackEl.textContent = "Ainda não é isso. Lê a pista outra vez. 🔍";
+        wdFeedbackEl.classList.add("bad");
+        mostrarAnaZangada();
+      }
+
+      wdOptionsEl.querySelectorAll("input[type='radio']").forEach((r) => {
+        r.disabled = true;
+      });
+
+      if (wdIndex === detectiveSteps.length - 1) {
+        wdNextBtn.textContent = "Ver resultado do mistério";
+      } else {
+        wdNextBtn.textContent = "Ir para a próxima pista →";
+      }
+    } else {
+      if (wdIndex < detectiveSteps.length - 1) {
+        wdIndex++;
+        renderDetectiveStep();
+      } else {
+        terminarJogoDetetive();
+      }
+    }
+  });
+
+  wdHintBtn.addEventListener("click", () => {
+    const step = detectiveSteps[wdIndex];
+    wdFeedbackEl.innerHTML = step.hint;
+    wdFeedbackEl.classList.remove("bad");
+    wdFeedbackEl.classList.add("ok");
+  });
+
+  function terminarJogoDetetive() {
+    detectiveFinished = true;
+    wdProgressFillEl.style.width = "100%";
+
+    wdStoryEl.innerHTML = `
+      <p><strong>Muito bem, detetive!</strong></p>
+      <p>Terminaste o mistério do pastel de nata.</p>
+      <p>Respostas certas: <strong>${wdScore}/${detectiveSteps.length}</strong>.</p>
+      <p>Agora podes fazer um pequeno <strong>questionário de vocabulário</strong> para praticar palavras da história.</p>
+    `;
+
+    wdQuestionEl.textContent = "Pronto para o questionário?";
+    wdOptionsEl.innerHTML = "";
+    wdFeedbackEl.textContent = "";
+    wdHintBtn.classList.add("hidden");
+    wdNextBtn.textContent = "Ir para o Questionário de Palavras →";
+  }
+
+  function desbloquearQuestionario() {
+    const quizSection = document.getElementById("quiz-game");
+    quizSection.classList.remove("hidden");
+    quizSection.scrollIntoView({ behavior: "smooth" });
+  }
+
+  renderDetectiveStep();
+
+  /* ================== QUESTIONÁRIO: PALAVRA PERDIDA ================== */
+  const quizQuestions = [
+    {
+      before: "João é carteiro. Ele",
+      after: "cartas todos os dias.",
+      options: ["come", "lê", "entrega", "arruma"],
+      correct: "entrega",
+      icon: "📮"
+    },
+    {
+      before: "Na pastelaria, João",
+      after: "um café antes de sair.",
+      options: ["ouve", "bebe", "joga", "escreve"],
+      correct: "bebe",
+      icon: "☕"
+    },
+    {
+      before: "A senhora Ana",
+      after: "a pastelaria do bairro.",
+      options: ["mora", "tem", "estuda", "corre"],
+      correct: "tem",
+      icon: "👩‍🍳"
+    },
+    {
+      before: "O turista Tomás",
+      after: "fotografias da cidade.",
+      options: ["tira", "bebe", "diz", "vende"],
+      correct: "tira",
+      icon: "📷"
+    },
+    {
+      before: "Inês é estudante. Ela",
+      after: "na pastelaria enquanto lê.",
+      options: ["trabalha", "estuda", "dorme", "corre"],
+      correct: "estuda",
+      icon: "📚"
+    },
+  ];
+
+  let quizIndex = 0;
+  let quizScore = 0;
+
+  const quizBeforeEl = document.getElementById("quiz-before");
+  const quizAfterEl = document.getElementById("quiz-after");
+  const quizBlankEl = document.getElementById("quiz-blank");
+  const quizOptionsEl = document.getElementById("quiz-options");
+  const quizFeedbackEl = document.getElementById("quiz-feedback");
+  const quizIndexEl = document.getElementById("quiz-index");
+  const quizTotalEl = document.getElementById("quiz-total");
+  const quizScoreEl = document.getElementById("quiz-score");
+  const quizNextBtn = document.getElementById("quiz-next");
+  const quizResetBtn = document.getElementById("quiz-reset");
+  const quizResultsEl = document.getElementById("quiz-results");
+  const quizResultsListEl = document.getElementById("quiz-results-list");
+  const quizMiniIconEl = document.getElementById("quiz-mini-icon");
+
+  quizTotalEl.textContent = quizQuestions.length;
+
+  const userAnswers = quizQuestions.map(() => ({ chosen: null }));
+
+  function baralharArray(arr) {
+    return [...arr].sort(() => Math.random() - 0.5);
+  }
+
+  function mostrarPerguntaQuiz() {
+    const q = quizQuestions[quizIndex];
+    quizBeforeEl.textContent = q.before;
+    quizAfterEl.textContent = q.after;
+    quizBlankEl.textContent = "______";
+    quizMiniIconEl.textContent = q.icon || "🥧";
+    quizIndexEl.textContent = quizIndex + 1;
+    quizFeedbackEl.textContent = "";
+    quizFeedbackEl.className = "feedback";
+    quizOptionsEl.innerHTML = "";
+    quizResultsEl.classList.add("hidden");
+    quizResultsListEl.innerHTML = "";
+
+    const baralhadas = baralharArray(q.options);
+    baralhadas.forEach((opt) => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.textContent = opt;
+      btn.addEventListener("click", () => tratarRespostaQuiz(opt, btn));
+      quizOptionsEl.appendChild(btn);
+    });
+
+    if (quizIndex === quizQuestions.length - 1) {
+      quizNextBtn.textContent = "Ver resultado final";
+    } else {
+      quizNextBtn.textContent = "Próxima pergunta →";
+    }
+  }
+
+  let quizAnswered = false;
+
+  function tratarRespostaQuiz(answer, btnEl) {
+    if (quizAnswered) return;
+    quizAnswered = true;
+
+    const q = quizQuestions[quizIndex];
+    const allBtns = quizOptionsEl.querySelectorAll(".option-btn");
+    allBtns.forEach((b) => (b.disabled = true));
+
+    quizBlankEl.textContent = answer;
+
+    userAnswers[quizIndex].chosen = answer;
+
+    if (answer === q.correct) {
+      btnEl.classList.add("correct");
+      quizFeedbackEl.textContent = "Muito bem! ✔";
+      quizFeedbackEl.classList.add("ok");
+      quizScore++;
+      quizScoreEl.textContent = quizScore;
+    } else {
+      btnEl.classList.add("wrong");
+      quizFeedbackEl.textContent = `Não faz mal! A resposta correta é "${q.correct}".`;
+      quizFeedbackEl.classList.add("bad");
+      allBtns.forEach((b) => {
+        if (b.textContent === q.correct) {
+          b.classList.add("correct");
+        }
+      });
+    }
+  }
+
+  function mostrarResultadosFinais() {
+    quizResultsEl.classList.remove("hidden");
+    quizResultsListEl.innerHTML = "";
+
+    quizQuestions.forEach((q, index) => {
+      const chosen = userAnswers[index].chosen;
+      const correta = q.correct;
+      const acertou = chosen === correta;
+
+      const item = document.createElement("div");
+      item.className = "result-item " + (acertou ? "ok" : "bad");
+
+      const frase = document.createElement("div");
+      frase.className = "result-sentence";
+      frase.innerHTML = `${q.before} <strong>${correta}</strong> ${q.after}`;
+
+      const detalhe = document.createElement("div");
+      detalhe.className = "result-detail";
+
+      if (chosen === null) {
+        detalhe.textContent = "Não respondeste a esta pergunta.";
+      } else if (acertou) {
+        detalhe.textContent = `A tua resposta: "${chosen}" (certa).`;
+      } else {
+        detalhe.textContent = `A tua resposta: "${chosen}". A resposta certa é "${correta}".`;
+      }
+
+      item.appendChild(frase);
+      item.appendChild(detalhe);
+      quizResultsListEl.appendChild(item);
+    });
+
+    quizFeedbackEl.textContent = `Pontuação final: ${quizScore}/${quizQuestions.length}.`;
+    quizFeedbackEl.classList.remove("bad");
+    quizFeedbackEl.classList.add("ok");
+  }
+
+  quizNextBtn.addEventListener("click", () => {
+    if (!quizAnswered) {
+      quizFeedbackEl.textContent = "Escolhe primeiro uma das palavras. 🙂";
+      return;
+    }
+
+    if (quizIndex < quizQuestions.length - 1) {
+      quizIndex++;
+      quizAnswered = false;
+      mostrarPerguntaQuiz();
+    } else {
+      mostrarResultadosFinais();
+    }
+  });
+
+  quizResetBtn.addEventListener("click", () => {
+    quizIndex = 0;
+    quizScore = 0;
+    quizScoreEl.textContent = "0";
+    quizAnswered = false;
+    userAnswers.forEach((a) => (a.chosen = null));
+    mostrarPerguntaQuiz();
+  });
+
+  mostrarPerguntaQuiz();
+
+  /* ================== PLANOS – 30 DAY TRIAL LOGIC ================== */
+  const TRIAL_DAYS = 30;
+  const STORAGE_KEY = "pl_trial_start";
+
+  const trialCard      = document.getElementById("trial-card");
+  const trialBadge     = document.getElementById("trial-badge");
+  const trialButton    = document.getElementById("trial-button");
+  const trialCountdown = document.getElementById("trial-countdown");
+
+  trialButton.addEventListener("click", (e) => {
+    e.preventDefault();
+    let start = localStorage.getItem(STORAGE_KEY);
+    if (!start) {
+      const now = Date.now();
+      localStorage.setItem(STORAGE_KEY, String(now));
+      start = String(now);
+      alert("O teu período grátis de 30 dias começou! 🎉");
+    } else {
+      alert("O teu período grátis já está a decorrer ou terminou. Vê a mensagem abaixo.");
+    }
+    updateTrialUI();
+  });
+
+  function updateTrialUI() {
+    const stored = localStorage.getItem(STORAGE_KEY);
+
+    if (!stored) {
+      trialCountdown.textContent = "Clica em “Começar período grátis” para iniciar os 30 dias.";
+      trialButton.classList.remove("disabled");
+      trialButton.textContent = "Começar período grátis";
+      trialBadge.textContent = "30 Dias Grátis";
+      trialBadge.classList.remove("expired");
+      trialCard.classList.remove("expired");
+      return;
+    }
+
+    const startMs  = parseInt(stored, 10);
+    const now      = Date.now();
+    const msPassed = now - startMs;
+    const msTotal  = TRIAL_DAYS * 24 * 60 * 60 * 1000;
+    const msLeft   = msTotal - msPassed;
+
+    if (msLeft <= 0) {
+      trialCard.classList.add("expired");
+      trialBadge.classList.add("expired");
+      trialBadge.textContent = "Período terminado";
+      trialButton.classList.add("disabled");
+      trialButton.textContent = "Período grátis terminou";
+      trialCountdown.textContent = "O período grátis de 30 dias terminou. Escolhe Teacher Basic ou Teacher Pro para continuar a usar os jogos.";
+      return;
+    }
+
+    const daysLeft  = Math.floor(msLeft / (1000 * 60 * 60 * 24));
+    const hoursLeft = Math.floor((msLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minsLeft  = Math.floor((msLeft % (1000 * 60 * 60)) / (1000 * 60));
+
+    let text;
+    if (daysLeft > 0) {
+      text = `Faltam ${daysLeft} dia${daysLeft === 1 ? "" : "s"} e ${hoursLeft} hora${hoursLeft === 1 ? "" : "s"} do teu período grátis.`;
+    } else if (hoursLeft > 0) {
+      text = `Faltam ${hoursLeft} hora${hoursLeft === 1 ? "" : "s"} e ${minsLeft} minuto${minsLeft === 1 ? "" : "s"} do teu período grátis.`;
+    } else {
+      text = `Faltam menos de ${minsLeft} minuto${minsLeft === 1 ? "" : "s"} do teu período grátis.`;
+    }
+
+    trialCountdown.textContent = text;
+    trialButton.classList.remove("disabled");
+    trialBadge.textContent = "30 Dias Grátis ativos";
+    trialBadge.classList.remove("expired");
+    trialCard.classList.remove("expired");
+  }
+
+  updateTrialUI();
+  setInterval(updateTrialUI, 60 * 1000);
+</script>
+</body>
+</html>
